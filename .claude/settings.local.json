@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(npx next:*)",
+      "Bash(A:/rasyn/dashboard-prod/test-fisher.mjs:*)",
+      "Bash(A:/rasyn/dashboard-prod/test-molport.mjs:*)",
+      "Bash(netstat:*)",
+      "Bash(taskkill:*)",
+      "Bash(rm:*)",
+      "Bash(npx vercel:*)",
+      "Bash(gh api:*)",
+      "WebFetch(domain:api.github.com)"
+    ],
+    "defaultMode": "bypassPermissions"
+  }
+}

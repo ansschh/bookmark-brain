@@ -1,0 +1,102 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+model Item {
+  id            String   @id @default(cuid())
+  platform      String   // instagram, x, web, youtube
+  sourceType    String   @map("source_type") // extension, import, manual
+  originalUrl   String   @map("original_url")
+  canonicalUrl  String?  @map("canonical_url")
+  authorName    String?  @map("author_name")
+  authorHandle  String?  @map("author_handle")
+  title         String?
+  contentText   String?  @map("content_text") @db.Text
+  contentHtml   String?  @map("content_html") @db.Text
+  mediaType     String?  @map("media_type") // image, video, tweet, reel, thread, article
+  mediaUrls     Json?    @map("media_urls")
+  screenshot    String?  // URL or path to screenshot
+  bookmarkedAt  DateTime? @map("bookmarked_at")
+  capturedAt    DateTime  @default(now()) @map("captured_at")
+  publishedAt   DateTime? @map("published_at")
+  summary       String?  @db.Text
+  topics        Json?    // extracted topics array
+  embedding     Unsupported("vector(1536)")?
+  enrichedAt    DateTime? @map("enriched_at")
+
+  tags        ItemTag[]
+  chunks      ItemChunk[]
+  collections CollectionItem[]
+
+  @@map("items")
+}
+
+model ItemChunk {
+  id        String  @id @default(cuid())
+  itemId    String  @map("item_id")
+  chunkIdx  Int     @map("chunk_idx")
+  text      String  @db.Text
+  embedding Unsupported("vector(1536)")?
+
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@map("item_chunks")
+}
+
+model Tag {
+  id    String    @id @default(cuid())
+  name  String    @unique
+  items ItemTag[]
+
+  @@map("tags")
+}
+
+model ItemTag {
+  itemId String @map("item_id")
+  tagId  String @map("tag_id")
+
+  item Item @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([itemId, tagId])
+  @@map("item_tags")
+}
+
+model Collection {
+  id          String           @id @default(cuid())
+  name        String
+  description String?
+  createdAt   DateTime         @default(now()) @map("created_at")
+  updatedAt   DateTime         @updatedAt @map("updated_at")
+  items       CollectionItem[]
+
+  @@map("collections")
+}
+
+model CollectionItem {
+  collectionId String @map("collection_id")
+  itemId       String @map("item_id")
+  addedAt      DateTime @default(now()) @map("added_at")
+
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  item       Item       @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@id([collectionId, itemId])
+  @@map("collection_items")
+}
+
+model SearchQuery {
+  id        String   @id @default(cuid())
+  query     String
+  parsed    Json?    // structured parse result
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("search_queries")
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 360px;
+      font-family: 'Poppins', -apple-system, sans-serif;
+      background: #09090b;
+      color: #fafafa;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .header {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #1e1e23;
+    }
+    .header .logo {
+      width: 28px; height: 28px;
+      background: #6366f1;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .header h1 {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #1e1e23;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      color: #52525b;
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+      letter-spacing: 0.02em;
+    }
+    .tab.active { color: #6366f1; border-bottom-color: #6366f1; }
+    .tab:hover { color: #a1a1aa; }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .content { padding: 14px 16px; }
+
+    /* Status */
+    .status {
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      text-align: center;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .status.success { background: rgba(34,197,94,0.08); color: #22c55e; border: 1px solid rgba(34,197,94,0.15); }
+    .status.error { background: rgba(239,68,68,0.08); color: #ef4444; border: 1px solid rgba(239,68,68,0.15); }
+    .status.loading { background: rgba(99,102,241,0.08); color: #818cf8; border: 1px solid rgba(99,102,241,0.15); }
+    .status.idle { background: #131316; color: #52525b; border: 1px solid #1e1e23; }
+
+    /* Page info */
+    .page-info {
+      background: #131316;
+      border: 1px solid #1e1e23;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .page-info .platform {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #6366f1;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .page-info .title {
+      font-size: 12px;
+      color: #a1a1aa;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 400;
+    }
+    .page-info .url {
+      font-size: 10px;
+      color: #3f3f46;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      margin-top: 3px;
+    }
+
+    /* Input */
+    .text-input {
+      width: 100%;
+      background: #131316;
+      border: 1px solid #1e1e23;
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fafafa;
+      font-size: 12px;
+      resize: vertical;
+      min-height: 52px;
+      margin-bottom: 12px;
+      font-family: 'Poppins', sans-serif;
+      transition: border-color 0.15s;
+    }
+    .text-input:focus { outline: none; border-color: #6366f1; }
+    .text-input::placeholder { color: #3f3f46; }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary {
+      background: #6366f1;
+      color: white;
+    }
+    .btn-primary:hover { background: #4f46e5; }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .btn-bulk {
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+    }
+    .btn-bulk:hover { opacity: 0.9; }
+    .btn-bulk:active { transform: scale(0.98); }
+    .btn-bulk:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* Bulk info */
+    .bulk-info {
+      background: #131316;
+      border: 1px solid #1e1e23;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      line-height: 1.7;
+      color: #52525b;
+    }
+    .bulk-info strong { color: #a1a1aa; font-weight: 500; }
+    .bulk-info .step {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      align-items: flex-start;
+    }
+    .bulk-info .step-num {
+      background: rgba(99,102,241,0.1);
+      color: #6366f1;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Progress */
+    .bulk-progress { display: none; margin-top: 12px; }
+    .bulk-progress.active { display: block; }
+    .bulk-progress .bar-bg {
+      background: #1e1e23;
+      border-radius: 6px;
+      height: 4px;
+      overflow: hidden;
+    }
+    .bulk-progress .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      transition: width 0.3s;
+      width: 0%;
+      border-radius: 6px;
+    }
+    .bulk-progress .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 10px;
+      color: #3f3f46;
+    }
+
+    /* Settings */
+    .settings {
+      padding-top: 12px;
+      border-top: 1px solid #1e1e23;
+    }
+    .settings label {
+      font-size: 10px;
+      color: #52525b;
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+    .settings input {
+      width: 100%;
+      background: #131316;
+      border: 1px solid #1e1e23;
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: #fafafa;
+      font-size: 11px;
+      font-family: 'Poppins', sans-serif;
+      transition: border-color 0.15s;
+    }
+    .settings input:focus { outline: none; border-color: #6366f1; }
+
+    /* Footer */
+    .footer {
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 10px;
+      color: #3f3f46;
+      border-top: 1px solid #1e1e23;
+    }
+    .footer a { color: #6366f1; text-decoration: none; font-weight: 500; }
+    .footer a:hover { color: #818cf8; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="logo">🧠</span>
+    <h1>BookmarkBrain</h1>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="single">Save</div>
+    <div class="tab" data-tab="bulk">Bulk Capture</div>
+  </div>
+
+  <!-- Single Save -->
+  <div id="tab-single" class="tab-content active">
+    <div class="content">
+      <div id="status" class="status idle">Ready</div>
+      <div class="page-info">
+        <div class="platform" id="platform">detecting</div>
+        <div class="title" id="pageTitle">Loading...</div>
+        <div class="url" id="pageUrl"></div>
+      </div>
+      <textarea class="text-input" id="notes" placeholder="Notes (optional)..."></textarea>
+      <button class="btn btn-primary" id="saveBtn">Save</button>
+    </div>
+  </div>
+
+  <!-- Bulk Capture -->
+  <div id="tab-bulk" class="tab-content">
+    <div class="content">
+      <div id="bulkStatus" class="status idle">Ready for bulk capture</div>
+      <div class="bulk-info">
+        <strong>Auto-scroll capture</strong>
+        <div class="step"><span class="step-num">1</span><span>Go to your <strong>IG Saved</strong> or <strong>X Bookmarks</strong></span></div>
+        <div class="step"><span class="step-num">2</span><span>Click Start below</span></div>
+        <div class="step"><span class="step-num">3</span><span>We scroll to the bottom and capture everything</span></div>
+      </div>
+      <div id="bulkPageDetect" class="page-info" style="display:none;">
+        <div class="platform" id="bulkPlatform"></div>
+        <div class="title" id="bulkPageType"></div>
+      </div>
+      <button class="btn btn-bulk" id="bulkCaptureBtn">Start Bulk Capture</button>
+      <div id="bulkProgress" class="bulk-progress">
+        <div class="bar-bg"><div class="bar-fill" id="bulkBar"></div></div>
+        <div class="stats">
+          <span id="bulkSent">0 sent</span>
+          <span id="bulkTotal">0 found</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div class="content">
+    <div class="settings">
+      <label>Server URL</label>
+      <input type="text" id="serverUrl" placeholder="http://localhost:3000" />
+      <label style="margin-top: 8px;">API Key</label>
+      <input type="password" id="apiKey" placeholder="Your API secret key" />
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="#" id="openDashboard">Open Dashboard</a>
+  </div>
+
+  <script src="src/popup.js"></script>
+</body>
+</html>
