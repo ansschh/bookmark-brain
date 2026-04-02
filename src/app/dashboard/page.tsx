@@ -127,37 +127,30 @@ export default function Home() {
         ) : (
           <>
             {/* Header */}
-            <div className="border-b border-[var(--border)] px-6 py-4">
-              <div className="flex items-center justify-between mb-4">
+            <div className="border-b border-neutral-900 px-5 py-3.5">
+              <div className="flex items-center justify-between mb-3">
                 <div>
-                  <h1 className="text-lg font-semibold tracking-tight">
-                    {searchQuery
-                      ? `Results for "${searchQuery}"`
-                      : "All Bookmarks"}
+                  <h1 className="text-[13px] font-semibold text-neutral-300">
+                    {searchQuery ? `Results for "${searchQuery}"` : "All Bookmarks"}
                   </h1>
-                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
-                    {loading || searching
-                      ? "Searching..."
-                      : searchResults
-                      ? `${displayItems.length} results`
-                      : `${total} bookmarks`}
+                  <p className="text-[10px] text-neutral-700 mt-0.5">
+                    {loading || searching ? "Searching..." : searchResults ? `${displayItems.length} results` : `${total} bookmarks`}
                   </p>
                 </div>
                 <button
                   onClick={() => setShowAddModal(true)}
-                  className="hidden md:flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] transition-colors"
+                  className="hidden md:flex items-center gap-1 px-2.5 py-1.5 text-[10px] font-medium rounded-md bg-neutral-800 text-neutral-300 hover:bg-neutral-700 transition-colors"
                 >
-                  <span className="text-sm">+</span> Add
+                  + Add
                 </button>
               </div>
-
               <SearchBar onSearch={handleSearch} loading={searching} />
               <FilterBar filters={filters} onFilterChange={setFilters} />
             </div>
 
             {/* Items Grid */}
             <div className="flex-1 overflow-y-auto">
-              <div className="p-6">
+              <div className="p-4">
                 {loading && !searchResults ? (
                   <LoadingGrid />
                 ) : displayItems.length === 0 ? (
@@ -166,7 +159,7 @@ export default function Home() {
                     onAdd={() => setShowAddModal(true)}
                   />
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-2">
                     {displayItems.map((item, i) => (
                       <div
                         key={item.id}
@@ -215,58 +208,30 @@ export default function Home() {
 
 function LoadingGrid() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3">
+    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-2">
       {Array.from({ length: 8 }).map((_, i) => (
-        <div
-          key={i}
-          className="bg-[var(--bg-card)] border border-[var(--border)] rounded-xl p-4 animate-pulse"
-        >
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-6 h-3 bg-[var(--bg-elevated)] rounded" />
-            <div className="w-16 h-3 bg-[var(--bg-elevated)] rounded" />
-          </div>
-          <div className="w-24 h-3 bg-[var(--bg-elevated)] rounded mb-3" />
-          <div className="space-y-2">
-            <div className="w-full h-3 bg-[var(--bg-elevated)] rounded" />
-            <div className="w-4/5 h-3 bg-[var(--bg-elevated)] rounded" />
-            <div className="w-3/5 h-3 bg-[var(--bg-elevated)] rounded" />
-          </div>
-          <div className="flex gap-1 mt-4">
-            <div className="w-12 h-4 bg-[var(--bg-elevated)] rounded-full" />
-            <div className="w-16 h-4 bg-[var(--bg-elevated)] rounded-full" />
-          </div>
+        <div key={i} className="border border-neutral-900 rounded-lg p-3.5 animate-pulse">
+          <div className="flex items-center gap-2 mb-2"><div className="w-6 h-2 bg-neutral-900 rounded" /><div className="w-14 h-2 bg-neutral-900 rounded" /></div>
+          <div className="w-20 h-2 bg-neutral-900 rounded mb-2" />
+          <div className="space-y-1.5"><div className="w-full h-2 bg-neutral-900 rounded" /><div className="w-4/5 h-2 bg-neutral-900 rounded" /></div>
         </div>
       ))}
     </div>
   );
 }
 
-function EmptyState({
-  isSearch,
-  onAdd,
-}: {
-  isSearch: boolean;
-  onAdd: () => void;
-}) {
+function EmptyState({ isSearch, onAdd }: { isSearch: boolean; onAdd: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center py-24 text-center">
-      <div className="w-16 h-16 rounded-2xl bg-[var(--accent-soft)] flex items-center justify-center mb-4">
-        <span className="text-2xl">{isSearch ? "🔍" : "🧠"}</span>
-      </div>
-      <h2 className="text-base font-semibold mb-1">
+    <div className="flex flex-col items-center justify-center py-20 text-center">
+      <h2 className="text-[13px] font-semibold text-neutral-400 mb-1">
         {isSearch ? "No results found" : "No bookmarks yet"}
       </h2>
-      <p className="text-sm text-[var(--text-muted)] max-w-sm mb-6">
-        {isSearch
-          ? "Try different keywords or adjust your filters."
-          : "Save your first bookmark using the Chrome extension or add one manually below."}
+      <p className="text-[11px] text-neutral-700 max-w-xs mb-4">
+        {isSearch ? "Try different keywords or adjust filters." : "Save your first bookmark using the extension."}
       </p>
       {!isSearch && (
-        <button
-          onClick={onAdd}
-          className="px-4 py-2 text-sm font-medium rounded-lg bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] transition-colors"
-        >
-          + Add your first bookmark
+        <button onClick={onAdd} className="px-3 py-1.5 text-[11px] font-medium rounded-md bg-neutral-800 text-neutral-300 hover:bg-neutral-700 transition-colors">
+          + Add bookmark
         </button>
       )}
     </div>
